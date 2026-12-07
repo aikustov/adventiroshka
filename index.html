@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe1ef">
+<title>АдвентиРожка</title>
+<meta name="description" content="31 окошко до Нового года 🦄">
+<meta property="og:title" content="АдвентиРожка">
+<meta property="og:description" content="31 окошко до Нового года 🦄">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="АдвентиРожка">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs"></script>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; overflow-x: clip; }
+  :root { --ink: #6b3a9a; --pink: #ff6fa5; --soft: #9b74c0; }
+  body {
+    min-height: 100vh; min-height: 100svh; overflow-x: hidden; color: var(--ink);
+    font-family: Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
+    background: #ffe3f0;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; }
+  dotlottie-player { display: block; }
+
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: linear-gradient(180deg, #ffdfee 0%, #f2e1ff 42%, #e2f0ff 70%, #dbf6ef 100%); }
+  .bg::before, .bg::after { content: ''; position: absolute; border-radius: 50%; filter: blur(40px); opacity: .55; }
+  .bg::before { width: 260px; height: 260px; background: #ffc4df; top: 18%; left: -90px; }
+  .bg::after { width: 280px; height: 280px; background: #c9e9ff; top: 55%; right: -110px; }
+
+  .wrap { position: relative; z-index: 2; max-width: 480px; margin: 0 auto; padding-bottom: calc(196px + env(safe-area-inset-bottom)); }
+
+  /* hero: rainbow unicorn across the whole screen width, whatever the page width */
+  .hero { position: relative; text-align: center; padding-top: env(safe-area-inset-top); }
+  .uni-bg {
+    position: relative; z-index: 0; width: 100vw; margin-left: calc(50% - 50vw);
+    height: clamp(190px, 56.25vw, 300px); overflow: hidden; cursor: pointer;
+  }
+  /* 16:9 animation, as wide as the screen, centered; on wide screens top/bottom get trimmed, never the sides */
+  .uni-bg dotlottie-player { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max(100vw, 338px); aspect-ratio: 16 / 9; height: auto; opacity: 0; transition: opacity .4s; }
+  .uni-bg dotlottie-player.pony { transform: translate(-50%, -50%) scaleX(-1); }   /* unicorn copy, mirrored to run right */
+  .uni-bg dotlottie-player.shown { opacity: 1; }
+  .title { position: relative; z-index: 2; padding: 0 16px; margin-top: -26px; pointer-events: none; }
+  .sparkles { position: absolute; left: 50%; top: -40px; width: 300px; height: 150px; transform: translateX(-50%); opacity: .9; }
+  .sparkles dotlottie-player { width: 100%; height: 100%; }
+  h1 { position: relative; font: 700 36px/1.12 Comfortaa, sans-serif; margin: 0; color: var(--ink); letter-spacing: -.01em; text-shadow: 0 2px 0 #fff, 0 8px 24px rgba(255, 111, 165, .25); }
+  .sub { position: relative; margin: 8px 0 0; font-weight: 800; color: #e0679c; font-size: 15px; }
+
+  /* windows */
+  .grid { padding-top: 22px; }
+  .row { position: relative; display: flex; justify-content: center; margin-bottom: 6px; }
+  .rope { position: absolute; z-index: 2; left: calc(50% - 50vw); top: 0; width: 100vw; height: 44px; pointer-events: none; overflow: visible; }
+  .orn { width: 25%; display: flex; justify-content: center; padding-bottom: 6px; position: relative; z-index: 1; }
+  .orn-inner { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: swing 3s ease-in-out infinite alternate; }
+  @keyframes swing { from { transform: rotate(-3.5deg); } to { transform: rotate(3.5deg); } }
+  .string { width: 2px; height: var(--len); background: linear-gradient(#d9a5d6, #c6a2e6); border-radius: 1px; }
+  .cap { width: 16px; height: 9px; border-radius: 4px 4px 2px 2px; background: linear-gradient(90deg, #d8a840, #fff1b8, #d8a840); margin-bottom: -2px; position: relative; z-index: 1; }
+  .ball {
+    position: relative; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center;
+    box-shadow: 0 10px 18px -6px rgba(150, 70, 160, .35), inset -7px -9px 16px rgba(80, 20, 90, .12), inset 6px 6px 12px rgba(255, 255, 255, .45);
+  }
+  .ball::after { content: ''; position: absolute; top: 9px; left: 13px; width: 17px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .8); transform: rotate(-32deg); }
+  .p0 { background: repeating-linear-gradient(45deg, #ff4f93 0 8px, #fff 8px 16px); }
+  .p1 { background: radial-gradient(#fff 3px, transparent 3.5px) 0 0 / 14px 14px, radial-gradient(circle at 35% 30%, #a98bff, #7c4dff 70%); }
+  .p2 { background: linear-gradient(#16c2a3 0 38%, #fff 38% 44%, #ff5c9a 44% 56%, #fff 56% 62%, #16c2a3 62%); }
+  .p3 { background: radial-gradient(circle at 30% 30%, #fff3b0, #ffc531 50%, #f08c00); }
+  .p4 { background: repeating-linear-gradient(-45deg, #2f95ff 0 7px, #c4e3ff 7px 14px); }
+  .p5 { background: radial-gradient(#fff 2.5px, transparent 3px) 0 0 / 11px 11px, radial-gradient(circle at 35% 30%, #ff8cc4, #ff3d8f 70%); }
+  .num { position: relative; z-index: 1; background: rgba(255, 255, 255, .94); color: var(--ink); min-width: 34px; padding: 4px 7px 3px; border-radius: 999px; font: 700 17px/1 Comfortaa, sans-serif; box-shadow: 0 2px 5px rgba(90, 30, 120, .12); }
+
+  .orn[data-status="locked"] .ball { filter: saturate(.85); }
+  .orn[data-status="opened"] .ball { background: radial-gradient(circle at 35% 30%, #ffe3f0, #ff7fb6 45%, #f0408a); }
+  .orn[data-status="opened"] .num { color: #fff !important; text-shadow: 0 1px 3px rgba(190, 30, 100, .5); }
+  .orn[data-status="opened"] .num { background: none; box-shadow: none; color: var(--pink); font-size: 22px; padding: 0; }
+  .orn[data-status="opened"] .num::before { content: '♥'; display: block; font-size: 15px; line-height: .9; margin-bottom: 1px; }
+
+  /* today: the bouncing gift */
+  .gift-ball { position: relative; width: 84px; height: 84px; margin-top: -6px; }
+  .gift-ball .glow { position: absolute; inset: 4px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .95), rgba(255, 200, 228, .6) 60%, transparent 72%); animation: breathe 1.6s ease-in-out infinite; }
+  @keyframes breathe { 0%, 100% { transform: scale(.9); opacity: .8; } 50% { transform: scale(1.1); opacity: 1; } }
+  .gift-ball .gclip { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; }
+  .gift-ball dotlottie-player { position: absolute; width: 300%; aspect-ratio: 16 / 9; height: auto; left: 50%; top: 50%; transform: translate(-50%, -54%); }
+  .tag { position: absolute; z-index: 2; left: 50%; bottom: -6px; transform: translateX(-50%); white-space: nowrap; font: 900 10px Nunito, sans-serif; letter-spacing: .05em; text-transform: uppercase; background: var(--pink); color: #fff; border-radius: 999px; padding: 4px 8px; box-shadow: 0 3px 8px rgba(255, 111, 165, .45); }
+
+  .shake { animation: shake .5s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-6px) rotate(-6deg); } 40% { transform: translateX(6px) rotate(6deg); } 60% { transform: translateX(-4px) rotate(-3deg); } 80% { transform: translateX(3px) rotate(2deg); } }
+  .pop { animation: pop .55s cubic-bezier(.3, 1.7, .5, 1); }
+  @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+  /* end of the list */
+  .counter { text-align: center; margin: 22px 0 0; font: 700 16px Comfortaa, sans-serif; color: var(--soft); }
+
+  /* tree pinned to the bottom of the screen, behind the ornaments */
+  .ground { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; height: calc(46px + env(safe-area-inset-bottom)); border-radius: 50% 50% 0 0 / 36px 36px 0 0; background: linear-gradient(#ffffff, #eef3ff); box-shadow: 0 -6px 20px rgba(160, 140, 220, .18); pointer-events: none; }
+  .tree { position: fixed; z-index: 4; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); width: 200px; height: 167px; transform: translateX(-50%); pointer-events: none; }
+  .tree dotlottie-player { width: 100%; height: 100%; }
+  .side-tree { position: fixed; z-index: 4; bottom: calc(10px + env(safe-area-inset-bottom)); width: 150px; height: 150px; pointer-events: none; }
+  .side-tree.left { left: 0; }
+  .side-tree.right { right: 0; transform: scaleX(-1); }
+  .side-tree dotlottie-player { width: 100%; height: 100%; }
+
+  /* snow + confetti canvases */
+  canvas.snow, canvas.fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  canvas.snow { z-index: 3; }
+  canvas.fx { z-index: 60; }
+  .boom { position: fixed; inset: 0; z-index: 58; pointer-events: none; }
+  /* "cover" the screen: the firework is 9:16, so scale it until both sides fill */
+  .boom dotlottie-player { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: max(100vw, 56.25vh); height: max(100vh, 177.78vw); }
+
+  /* toast with the sleepy chubby unicorn */
+  .toast {
+    position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 12px); z-index: 70; width: min(360px, calc(100vw - 24px));
+    transform: translate(-50%, -160%); transition: transform .45s cubic-bezier(.2, 1.35, .4, 1);
+    display: flex; align-items: center; gap: 4px; padding: 6px 16px 6px 6px; border-radius: 22px;
+    background: rgba(255, 255, 255, .95); box-shadow: 0 12px 30px rgba(110, 50, 150, .22);
+  }
+  .toast.show { transform: translate(-50%, 0); }
+  .toast .tu { width: 58px; height: 58px; flex: none; }
+  .toast .tt { font-weight: 800; font-size: 15px; line-height: 1.3; }
+  .toast .tt small { display: block; font-weight: 700; font-size: 13px; color: var(--soft); }
+
+  /* note sheet */
+  .backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(70, 30, 100, .35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .backdrop.show { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 480px; z-index: 55; text-align: center;
+    background: linear-gradient(180deg, #fff 0%, #fff6fb 100%); border-radius: 32px 32px 0 0;
+    padding: 14px 24px calc(22px + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .55s cubic-bezier(.2, 1.15, .3, 1);
+    box-shadow: 0 -14px 40px rgba(90, 30, 120, .25);
+  }
+  .sheet.show { transform: translateY(0); }
+  .grab { width: 40px; height: 5px; border-radius: 3px; background: #e6d3f2; margin: 0 auto 4px; }
+  .wreath { position: relative; width: 168px; height: 168px; margin: 0 auto; }
+  .wreath dotlottie-player { width: 100%; height: 100%; }
+  .wday { position: absolute; inset: 0; display: grid; place-items: center; font: 700 40px/1 Comfortaa, sans-serif; color: #c0394f; padding-bottom: 14px; }
+  .month { text-transform: uppercase; letter-spacing: .25em; font-weight: 900; font-size: 12px; color: var(--soft); margin-top: -6px; }
+  .text { font-weight: 700; font-size: 19px; line-height: 1.5; margin: 16px 4px 24px; white-space: pre-line; color: #4b2a6b; }
+  .close { width: 100%; padding: 16px; border-radius: 999px; font-weight: 900; font-size: 17px; color: #fff; background: linear-gradient(90deg, #ff7eb0, #c38bff); box-shadow: 0 8px 20px rgba(255, 111, 165, .35); }
+  .text a { color: #e0457b; font-weight: 800; word-break: break-all; }
+  .sheet { max-height: 94vh; max-height: 94svh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* aroma day: roll a die with faces 1,2,3,1,2,3 = millilitres of a perfume split */
+  .aroma { margin: -8px 0 22px; }
+  .aroma[hidden] { display: none; }
+  .dice-scene { width: 84px; height: 84px; margin: 6px auto 16px; perspective: 500px; cursor: pointer; }
+  .dice { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 1.6s cubic-bezier(.2, .9, .25, 1); }
+  .dice.instant { transition: none; }
+  .face {
+    position: absolute; inset: 0; border-radius: 18px; background: linear-gradient(145deg, #ffffff, #ffe6f2);
+    box-shadow: inset 0 0 0 2px #ffc2dc, inset -6px -8px 14px rgba(224, 69, 123, .12);
+    display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); padding: 14px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  }
+  .face i { width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9cc8, #e0457b); place-self: center; }
+  .f0 { transform: translateZ(42px); }
+  .f1 { transform: rotateY(90deg) translateZ(42px); }
+  .f2 { transform: rotateY(180deg) translateZ(42px); }
+  .f3 { transform: rotateY(-90deg) translateZ(42px); }
+  .f4 { transform: rotateX(90deg) translateZ(42px); }
+  .f5 { transform: rotateX(-90deg) translateZ(42px); }
+  .roll { padding: 13px 26px; border-radius: 999px; font-weight: 900; font-size: 16px; color: var(--ink); background: #fff; box-shadow: inset 0 0 0 2px #e6c9f5, 0 6px 14px rgba(150, 70, 160, .15); }
+  .roll[hidden] { display: none; }
+  .aroma-res { font-weight: 800; font-size: 18px; line-height: 1.45; color: #4b2a6b; white-space: pre-line; }
+  .aroma-res b { font: 700 30px/1.2 Comfortaa, sans-serif; color: #e0457b; display: block; }
+  .aroma-res small { display: block; font-size: 14px; color: var(--soft); margin-top: 4px; }
+  .share { margin-top: 12px; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 15px; color: #fff; background: #6b3a9a; }
+  .share[hidden] { display: none; }
+
+  /* prototype-only date switcher */
+  .dev { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); top: calc(8px + env(safe-area-inset-top)); opacity: .85; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(60, 30, 90, .7); color: #fff; font: 800 13px Nunito, sans-serif; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .dev button, .dev a { min-width: 32px; height: 32px; padding: 0 11px; border-radius: 999px; background: rgba(255, 255, 255, .18); display: inline-grid; place-items: center; color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="bg"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="uni-bg" id="uni" aria-label="Единорог"></div>
+    <div class="title">
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+      <h1>АдвентиРожка</h1>
+      <p class="sub" id="sub"></p>
+    </div>
+  </header>
+
+  <main class="grid" id="grid"></main>
+
+  <p class="counter" id="counter"></p>
+</div>
+
+<div class="side-tree left" id="treeL" aria-hidden="true"></div>
+<div class="side-tree right" id="treeR" aria-hidden="true"></div>
+<div class="ground" aria-hidden="true"></div>
+<div class="tree" id="tree" aria-hidden="true"></div>
+
+<div class="toast" id="toast"><div class="tu" id="toastUni"></div><div class="tt" id="toastText"></div></div>
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet">
+  <div class="grab"></div>
+  <div class="wreath"><div id="wreath" style="width:100%;height:100%"></div><div class="wday" id="wday"></div></div>
+  <div class="month">декабря</div>
+  <p class="text" id="text"></p>
+  <div class="aroma" id="aroma" hidden>
+    <div class="dice-scene" id="diceScene"><div class="dice" id="dice"></div></div>
+    <button class="roll" id="roll">Бросить кубик 🎲</button>
+    <div class="aroma-res" id="aromaRes"></div>
+    <button class="share" id="share" hidden>Отправить мне 💌</button>
+  </div>
+  <button class="close" id="close">Ура, закрыть</button>
+</div>
+
+<script src="notes.js"></script>
+<script>
+  // ---------------- animations (LottieFiles, free) ----------------
+  const CDN = 'https://assets-v2.lottiefiles.com/a/';
+  const ANIM = {
+    unicorn:   CDN + 'bb98e586-1170-11ee-a8e3-f3cdb3497c53/YMBEGc3tyN.lottie', // У1
+    chubby:    CDN + '48fc6ec6-117a-11ee-b632-8327d72512d0/Eu1AFAIqEU.lottie', // У4
+    gift:      CDN + 'e08eebac-116a-11ee-adc3-17c8a0d08c07/JiRnHXmPOe.lottie', // П2
+    tree:      CDN + '3c94a902-c66c-11ef-bef2-13d7bf80c4fb/cbZnVQeHIH.lottie', // Д10
+    wreath:    CDN + '19573156-1175-11ee-82f2-530862caeed5/rAn4vS5VS0.lottie', // Д15
+    firework:  CDN + 'c5e67a64-1150-11ee-958b-972e50a39fec/8k70brgrui.lottie', // Ф4
+    smalltree: CDN + '7e9b83fa-1166-11ee-a132-136bac5d6ad2/3c9LzB5FzX.lottie', // extra: small trees on the sides
+    sparkles:  CDN + 'ab5b0866-2155-11ef-93b3-63b32e34d0cf/IpM74ywaZF.lottie', // extra: gold sparkles
+  };
+  const lot = (name, loop = true) => `<dotlottie-player src="${ANIM[name]}" autoplay ${loop ? 'loop' : ''} background="transparent"></dotlottie-player>`;
+
+  // ---------------- notes live in notes.js ----------------
+  const NOTES = window.NOTES || {};
+  const AROMA_NOTE = 'Ароматный день 🧴\nБросай кубик: сколько выпадет, столько миллилитров распива выбираешь себе сама.';
+  const note = d => (NOTES[d] || '').trim()
+    || ((window.AROMA_DAYS || [6, 10, 14, 18, 22, 26, 30]).includes(d) ? AROMA_NOTE : 'Тут скоро появится сюрприз 💌\nЗагляни чуть позже');
+
+  // ---------------- which day is it ----------------
+  const TOTAL = 31, YEAR = 2026;
+  function realDay() {
+    const n = new Date();
+    if (n.getFullYear() < YEAR || (n.getFullYear() === YEAR && n.getMonth() < 11)) return 0;
+    if (n.getFullYear() === YEAR && n.getMonth() === 11) return n.getDate();
+    return TOTAL;
+  }
+  // test mode for you: add ?day=N to the link to pretend it's N December (keeps its own progress)
+  const qs = new URLSearchParams(location.search);
+  const DEMO = qs.has('day');
+  const today = DEMO ? Math.max(0, Math.min(TOTAL, parseInt(qs.get('day'), 10) || 0)) : realDay();
+  // how many days until window d opens
+  function daysUntil(d) {
+    if (DEMO) return d - today;
+    const now = new Date(), start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.max(1, Math.round((new Date(YEAR, 11, d) - start) / 864e5));
+  }
+
+  // ---------------- saved progress ----------------
+  const KEY = DEMO ? 'advent-2026-opened-test' : 'advent-2026-opened';
+  let opened;
+  try { opened = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { opened = new Set(); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...opened])); } catch (e) {} };
+  const status = d => d > today ? 'locked' : opened.has(d) ? 'opened' : d === today ? 'today' : 'ready';
+
+  const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
+  const days = n => `${n} ${plural(n, 'день', 'дня', 'дней')}`;
+
+  // ---------------- static decor ----------------
+  // The rainbow and the unicorn are one animation. Show it twice: the rainbow copy as drawn,
+  // and a mirrored copy with only the unicorn, so she runs to the right over the original rainbow.
+  const withClass = (html, cls) => html.replace('<dotlottie-player', `<dotlottie-player class="${cls}"`);
+  document.getElementById('uni').innerHTML = withClass(lot('unicorn'), 'rb') + withClass(lot('unicorn'), 'pony');
+  function keepLayers(player, keep) {
+    let tries = 0;
+    const t = setInterval(() => {
+      const l = player.getLottie && player.getLottie();
+      const els = l && l.renderer && l.renderer.elements, layers = l && l.animationData && l.animationData.layers;
+      // wait until every layer that can ever be visible has been built (a zero-length layer never is)
+      const ready = els && layers && layers.every((ly, i) => ly.ip >= ly.op || els[i]);
+      if (ready) {
+        layers.forEach((ly, i) => {
+          if (keep(ly.nm || '') || !els[i]) return;
+          [els[i].baseElement, els[i].layerElement].forEach(n => n && (n.style.visibility = 'hidden'));
+        });
+        player.classList.add('shown'); clearInterval(t);
+      } else if (++tries > 150) { clearInterval(t); if (player.classList.contains('pony')) player.classList.add('shown'); }
+    }, 100);
+  }
+  keepLayers(document.querySelector('#uni .rb'), nm => /^Shape Layer/.test(nm));     // rainbow stripes only
+  keepLayers(document.querySelector('#uni .pony'), nm => / Outlines$/.test(nm));     // unicorn body parts only
+  document.getElementById('sparkles').innerHTML = lot('sparkles');
+  document.getElementById('tree').innerHTML = lot('tree');
+  document.getElementById('treeL').innerHTML = lot('smalltree');
+  document.getElementById('treeR').innerHTML = lot('smalltree');
+  document.getElementById('toastUni').innerHTML = lot('chubby');
+
+  // subtitle only before December starts
+  const sub = document.getElementById('sub');
+  if (today === 0) sub.textContent = 'первое окошко откроется 1 декабря'; else sub.remove();
+
+  // ---------------- windows ----------------
+  const grid = document.getElementById('grid');
+  function ornHTML(d) {
+    const s = status(d);
+    const len = [8, 20, 12, 24, 16][d % 5];
+    const ball = s === 'today'
+      ? `<div class="gift-ball"><div class="glow"></div><div class="gclip">${lot('gift')}</div><span class="tag">сегодня · ${d}</span></div>`
+      : `<div class="ball p${d % 6}"><span class="num">${d}</span></div>`;
+    return `<div class="orn-inner" style="--len:${len}px; animation-delay:${-(d * .37) % 3}s"><div class="string"></div><div class="cap"></div>${ball}</div>`;
+  }
+  // each row of 4 ornaments hangs on its own sagging fir garland
+  const ROPE_TOP = 12, ROPE_SAG = 18, ROPE_H = 44;
+  const ropeY = t => ROPE_TOP + 4 * ROPE_SAG * t * (1 - t);   // quadratic curve, t = 0..1 across the screen
+  // fluffy fir branch: a brown twig with hundreds of short needles in different greens + a few berries.
+  // Drawn at the real screen width (no stretching), seeded so it looks the same on every visit.
+  function rng(seed) { return () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
+  const GREENS = ['#1d6b43', '#25804f', '#2f9a5f', '#3fb072', '#56c487'];
+  const BERRIES = ['#e8274b', '#ffd23f', '#ffffff', '#ff5ca8'];
+  function firSVG(W, seed) {
+    const r = rng(seed * 101 + 7), f = n => n.toFixed(1);
+    let s = `<svg class="rope" viewBox="0 0 ${W} ${ROPE_H}" aria-hidden="true"><path d="M0,${ROPE_TOP} Q${W / 2},${ROPE_TOP + 2 * ROPE_SAG} ${W},${ROPE_TOP}" stroke="#6b4a2b" stroke-width="3" fill="none"/>`;
+    for (let x = 0; x <= W; x += 2.5) {
+      const y = ropeY(x / W);
+      for (let k = 0; k < 3; k++) {
+        const a = r() * Math.PI * 2, len = 6 + r() * 6;
+        s += `<line x1="${f(x)}" y1="${f(y)}" x2="${f(x + Math.cos(a) * len)}" y2="${f(y + Math.sin(a) * len * .9)}" stroke="${GREENS[(r() * 5) | 0]}" stroke-width="2" stroke-linecap="round"/>`;
+      }
+    }
+    const n = Math.round(W / 25);
+    for (let k = 1; k < n; k++) {
+      const x = W * k / n + (r() - .5) * 10, y = ropeY(x / W) + (r() - .5) * 8;
+      s += `<circle cx="${f(x)}" cy="${f(y)}" r="2.8" fill="${BERRIES[k % 4]}"/>`;
+    }
+    return s + '</svg>';
+  }
+  const orns = {}, rows = [];
+  for (let start = 1, r = 0; start <= TOTAL; start += 4, r++) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.dataset.seed = r + 1;
+    rows.push(row);
+    const n = Math.min(4, TOTAL - start + 1);
+    for (let i = 0; i < n; i++) {
+      const d = start + i;
+      const b = document.createElement('button');
+      b.className = 'orn';
+      b.setAttribute('aria-label', d + ' декабря');
+      b.dataset.status = status(d);
+      b.innerHTML = ornHTML(d);
+      b.addEventListener('click', () => tap(d, b));
+      row.appendChild(b);
+      orns[d] = b;
+    }
+    grid.appendChild(row);
+  }
+  // garlands span the whole screen, so tie each string to the rope right above its ornament
+  let drawnW = 0;
+  function hang() {
+    if (innerWidth !== drawnW) {
+      drawnW = innerWidth;
+      for (const row of rows) { row.querySelector('.rope')?.remove(); row.insertAdjacentHTML('afterbegin', firSVG(drawnW, +row.dataset.seed)); }
+    }
+    for (const b of Object.values(orns)) {
+      const r = b.getBoundingClientRect();
+      const t = Math.max(0, Math.min(1, (r.left + r.width / 2) / innerWidth));
+      b.style.paddingTop = (ropeY(t) - 1) + 'px';
+    }
+  }
+  hang();
+  addEventListener('resize', hang);
+
+  const counter = document.getElementById('counter');
+  const updCounter = () => counter.textContent = `Открыто ${opened.size} из ${TOTAL}`;
+  updCounter();
+
+  const NOPE = [
+    n => [`Ещё рано!`, `единорожка проснётся через ${days(n)}`],
+    n => [`Не-не-не 🙈`, `это окошко откроется через ${days(n)}`],
+    n => [`Терпение, солнце`, `осталось ${days(n)}`],
+    () => [`Тут ещё спят`, `приходи позже 😴`],
+  ];
+  let nopeI = 0;
+
+  function retrigger(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  function tap(d, el) {
+    const s = status(d);
+    if (s === 'locked') {
+      retrigger(el.querySelector('.orn-inner'), 'shake');
+      const [a, b] = NOPE[nopeI++ % NOPE.length](daysUntil(d));
+      toast(a, b);
+      return;
+    }
+    if (s === 'opened') { openSheet(d); return; }
+    opened.add(d); save(); updCounter();
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2 + 10;
+    el.dataset.status = 'opened';
+    el.innerHTML = ornHTML(d);
+    retrigger(el.querySelector('.ball'), 'pop');
+    boom();
+    confetti(cx, cy);
+    if (d === TOTAL) { setTimeout(boom, 700); setTimeout(boom, 1400); }
+    setTimeout(() => openSheet(d), 900);
+  }
+
+  // unicorn easter egg
+  const UNI = [['Иго-го! 🦄', 'тапай по окошкам, а не по мне'], ['Я единорожка', 'мне можно всё ✨'], ['Пссс…', 'загляни в сегодняшнее окошко'], ['Кто тут самая красивая?', 'ты, конечно 💖']];
+  let uniI = 0;
+  document.getElementById('uni').addEventListener('click', e => {
+    confetti(e.clientX, e.clientY, 50);
+    const [a, b] = UNI[uniI++ % UNI.length];
+    toast(a, b);
+  });
+
+  // ---------------- toast ----------------
+  const toastEl = document.getElementById('toast');
+  let toastT;
+  function toast(a, b) {
+    document.getElementById('toastText').innerHTML = `${a}<small>${b}</small>`;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  // ---------------- sheet ----------------
+  const sheet = document.getElementById('sheet'), backdrop = document.getElementById('backdrop');
+  let wreathReady = false;
+  // note text with clickable links (e.g. a song link)
+  function setNote(el, text) {
+    el.textContent = '';
+    text.split(/(https?:\/\/[^\s]+)/g).forEach((part, i) => {
+      if (i % 2) { const a = document.createElement('a'); a.href = part; a.target = '_blank'; a.rel = 'noopener'; a.textContent = part.replace(/^https?:\/\//, '').slice(0, 40) + (part.length > 48 ? '…' : ''); el.appendChild(a); }
+      else el.appendChild(document.createTextNode(part));
+    });
+  }
+  function openSheet(d) {
+    if (!wreathReady) { document.getElementById('wreath').innerHTML = lot('wreath'); wreathReady = true; }
+    document.getElementById('wday').textContent = d;
+    setNote(document.getElementById('text'), note(d));
+    showAroma(d);
+    sheet.scrollTop = 0;
+    backdrop.classList.add('show'); sheet.classList.add('show');
+  }
+
+  // ---------------- aroma days: roll the die, keep the result ----------------
+  const AROMA_DAYS = window.AROMA_DAYS || [6, 10, 14, 18, 22, 26, 30];
+  const AKEY = DEMO ? 'advent-2026-aroma-test' : 'advent-2026-aroma';
+  let rolls;
+  try { rolls = JSON.parse(localStorage.getItem(AKEY) || '{}'); } catch (e) { rolls = {}; }
+  const saveRolls = () => { try { localStorage.setItem(AKEY, JSON.stringify(rolls)); } catch (e) {} };
+  const FACE_ML = [1, 2, 3, 1, 2, 3];                       // faces f0..f5
+  const FACE_ROT = [[0, 0], [0, -90], [0, 180], [0, 90], [-90, 0], [90, 0]];   // [x, y] turn that brings face to the front
+  const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8] };          // cells of the 3x3 grid
+  const dice = document.getElementById('dice');
+  dice.innerHTML = FACE_ML.map((ml, f) => `<div class="face f${f}">${[...Array(9)].map((_, c) => PIPS[ml].includes(c) ? '<i></i>' : '<span></span>').join('')}</div>`).join('');
+  let spin = 0, aromaDay = 0;
+  function setDice(face, animate) {
+    const [x, y] = FACE_ROT[face];
+    if (animate) spin += 2;
+    dice.classList.toggle('instant', !animate);
+    dice.style.transform = `rotateX(${x + 360 * spin}deg) rotateY(${y + 360 * (spin + 1)}deg)`;
+  }
+  const totalMl = () => Object.values(rolls).reduce((s, r) => s + r.ml, 0);
+  function showResult(d) {
+    const r = rolls[d];
+    document.getElementById('aromaRes').innerHTML =
+      `<b>${r.ml} мл</b>выбирай аромат в распиве —\nоплата за мной 😉<small>всего за декабрь: ${totalMl()} мл</small>`;
+    document.getElementById('roll').hidden = true;
+    document.getElementById('share').hidden = false;
+  }
+  function showAroma(d) {
+    const box = document.getElementById('aroma');
+    box.hidden = !AROMA_DAYS.includes(d);
+    if (box.hidden) return;
+    aromaDay = d;
+    const r = rolls[d];
+    if (r) { setDice(r.face, false); showResult(d); }
+    else {
+      setDice(0, false);
+      document.getElementById('aromaRes').innerHTML = '';
+      document.getElementById('roll').hidden = false;
+      document.getElementById('share').hidden = true;
+    }
+  }
+  function roll() {
+    const d = aromaDay;
+    if (!d || rolls[d]) return;
+    const face = Math.floor(Math.random() * 6);
+    rolls[d] = { ml: FACE_ML[face], face, at: new Date().toISOString() };
+    saveRolls();
+    document.getElementById('roll').hidden = true;
+    setDice(face, true);
+    setTimeout(() => {
+      showResult(d);
+      const r = document.getElementById('diceScene').getBoundingClientRect();
+      confetti(r.left + r.width / 2, r.top + r.height / 2, 70);
+    }, 1650);
+  }
+  document.getElementById('roll').addEventListener('click', roll);
+  document.getElementById('diceScene').addEventListener('click', roll);
+  document.getElementById('share').addEventListener('click', async () => {
+    const r = rolls[aromaDay];
+    const text = `🦄 АдвентиРожка, ${aromaDay} декабря: кубик выпал на ${r.ml} мл! 🧴`;
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else { await navigator.clipboard.writeText(text); toast('Скопировано', 'вставь в сообщение'); }
+    } catch (e) { /* closed the share sheet */ }
+  });
+  function closeSheet() { backdrop.classList.remove('show'); sheet.classList.remove('show'); }
+  backdrop.addEventListener('click', closeSheet);
+  document.getElementById('close').addEventListener('click', closeSheet);
+
+  // ---------------- firework (Lottie, plays once) ----------------
+  function boom() {
+    const el = document.createElement('div');
+    el.className = 'boom';
+    el.innerHTML = lot('firework', false);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5200);
+  }
+
+  // ---------------- confetti ----------------
+  const fx = document.createElement('canvas'); fx.className = 'fx'; document.body.appendChild(fx);
+  const fctx = fx.getContext('2d');
+  let parts = [], running = false;
+  const COLORS = ['#ff8fb8', '#b49cff', '#86ddcd', '#ffd877', '#a5d9ff', '#ffffff'];
+  function confetti(x, y, n = 80) {
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    fx.width = innerWidth * dpr; fx.height = innerHeight * dpr; fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 7;
+      parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 4, s: 4 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - .5) * .4, c: COLORS[i % COLORS.length], round: Math.random() < .3, life: 0 });
+    }
+    if (!running) { running = true; requestAnimationFrame(step); }
+  }
+  function step() {
+    fctx.clearRect(0, 0, innerWidth, innerHeight);
+    parts = parts.filter(p => p.life < 140 && p.y < innerHeight + 20);
+    for (const p of parts) {
+      p.life++; p.vy += .22; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      fctx.globalAlpha = Math.max(0, 1 - p.life / 140); fctx.fillStyle = p.c;
+      fctx.save(); fctx.translate(p.x, p.y); fctx.rotate(p.rot);
+      if (p.round) { fctx.beginPath(); fctx.arc(0, 0, p.s / 2, 0, 6.283); fctx.fill(); } else fctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+      fctx.restore();
+    }
+    if (parts.length) requestAnimationFrame(step); else { running = false; fctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  // ---------------- gentle snow ----------------
+  (function snow() {
+    const c = document.createElement('canvas'); c.className = 'snow'; document.body.appendChild(c);
+    const ctx = c.getContext('2d'); let w, h;
+    const resize = () => { const dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    resize(); addEventListener('resize', resize);
+    const cols = ['#ffffff', '#ffffff', '#ffd3e6', '#e3d6ff'];
+    const pick = a => a[Math.floor(Math.random() * a.length)];
+    // two kinds: small round dots falling at a normal pace, and big slow six-armed snowflakes that drift and spin
+    const mkDot = init => ({ kind: 'dot', x: Math.random() * w, y: init ? Math.random() * h : -8, r: 1.4 + Math.random() * 2.4, vy: .25 + Math.random() * .6, ph: Math.random() * 6.28, sw: .3 + Math.random() * .7, a: .55 + Math.random() * .45, c: pick(cols) });
+    const mkFlake = init => ({ kind: 'flake', x: Math.random() * w, y: init ? Math.random() * h : -14, r: 4 + Math.random() * 4, vy: .08 + Math.random() * .16, ph: Math.random() * 6.28, sw: .4 + Math.random() * .8, a: .6 + Math.random() * .35, c: pick(cols), rot: Math.random() * 6.28, vr: (Math.random() - .5) * .01 });
+    const flakes = [...Array.from({ length: 55 }, () => mkDot(true)), ...Array.from({ length: 18 }, () => mkFlake(true))];
+    function drawFlake(f) {
+      ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot);
+      ctx.strokeStyle = f.c; ctx.lineWidth = 1.3; ctx.lineCap = 'round'; ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3, cx = Math.cos(a), sy = Math.sin(a), b = f.r * .55, s = f.r * .3;
+        ctx.moveTo(0, 0); ctx.lineTo(cx * f.r, sy * f.r);
+        // little side twigs on each arm
+        ctx.moveTo(cx * b, sy * b); ctx.lineTo(cx * b + Math.cos(a + .8) * s, sy * b + Math.sin(a + .8) * s);
+        ctx.moveTo(cx * b, sy * b); ctx.lineTo(cx * b + Math.cos(a - .8) * s, sy * b + Math.sin(a - .8) * s);
+      }
+      ctx.stroke(); ctx.restore();
+    }
+    (function tick() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.y += f.vy; f.ph += .012; f.x += Math.sin(f.ph) * f.sw * .5;
+        if (f.kind === 'flake') f.rot += f.vr;
+        if (f.y > h + 14) Object.assign(f, f.kind === 'flake' ? mkFlake(false) : mkDot(false));
+        ctx.globalAlpha = f.a;
+        if (f.kind === 'flake') drawFlake(f);
+        else { ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }
+      }
+      requestAnimationFrame(tick);
+    })();
+  })();
+
+  // ---------------- prototype-only: date switcher ----------------
+  if (DEMO) {
+    document.body.classList.add('has-dev');
+    const bar = document.createElement('div');
+    bar.className = 'dev';
+    bar.innerHTML = `<span>тест</span><button data-d="-1">−</button><span>${today} дек</span><button data-d="1">+</button><button data-reset>сброс</button>`;
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if ('reset' in b.dataset) { opened.clear(); save(); location.reload(); return; }
+      const p = new URLSearchParams(location.search); p.set('day', Math.max(0, Math.min(TOTAL, today + Number(b.dataset.d))));
+      location.search = p.toString();
+    });
+    document.body.appendChild(bar);
+  }
+</script>
+</body>
+</html>
