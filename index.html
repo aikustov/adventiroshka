@@ -168,6 +168,52 @@
   .share { margin-top: 12px; padding: 11px 22px; border-radius: 999px; font-weight: 900; font-size: 15px; color: #fff; background: #6b3a9a; }
   .share[hidden] { display: none; }
 
+  /* Avito roulette: a horizontal strip of shuffled amounts that slides under a centre marker */
+  .avito { margin: -8px 0 22px; }
+  .avito[hidden] { display: none; }
+  .avito-title { font: 700 20px Comfortaa, sans-serif; color: var(--ink); margin-bottom: 10px; }
+  .reel {
+    position: relative; height: 92px; margin: 0 -24px 16px; overflow: hidden; cursor: pointer;
+    background: linear-gradient(#fff4fa, #ffe7f3); box-shadow: inset 0 2px 8px rgba(150, 70, 160, .12), inset 0 -2px 8px rgba(150, 70, 160, .12);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .strip { position: absolute; top: 8px; left: 0; display: flex; gap: 8px; will-change: transform; transition: transform 4.6s cubic-bezier(.08, .7, .12, 1); }
+  .strip.instant { transition: none; }
+  .tile {
+    flex: none; width: 84px; height: 76px; border-radius: 16px; display: grid; place-content: center; text-align: center;
+    color: #fff; font: 700 24px/1 Comfortaa, sans-serif; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .12), inset 0 3px 0 rgba(255, 255, 255, .25);
+  }
+  .tile small { font: 800 12px Nunito, sans-serif; opacity: .85; margin-top: 4px; }
+  .marker { position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; margin-left: -2px; border-radius: 2px; background: #6b3a9a; box-shadow: 0 0 0 2px rgba(255, 255, 255, .8); }
+  .marker::before, .marker::after { content: ''; position: absolute; left: 50%; margin-left: -8px; border: 8px solid transparent; }
+  .marker::before { top: -2px; border-top-color: #6b3a9a; }
+  .marker::after { bottom: -2px; border-bottom-color: #6b3a9a; }
+
+  /* coupons: a ticket with a "want it" button, in the note and in the wallet */
+  .coupon { margin: -8px 0 22px; }
+  .coupon[hidden] { display: none; }
+  .ticket {
+    position: relative; display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px 16px; border-radius: 18px;
+    background: #fff; border: 2px dashed #ff9cc8; box-shadow: 0 6px 16px rgba(224, 69, 123, .12);
+  }
+  .ticket .te { font-size: 30px; line-height: 1; flex: none; }
+  .ticket .tt { flex: 1; font-weight: 900; font-size: 16px; line-height: 1.3; color: #4b2a6b; }
+  .ticket .tt small { display: block; font-weight: 700; font-size: 12px; color: var(--soft); margin-top: 2px; }
+  .ticket.used { opacity: .55; border-color: #d9c8e6; }
+  .ticket .stamp { position: absolute; right: 10px; top: 50%; transform: translateY(-50%) rotate(-12deg); border: 2px solid #9b74c0; color: #9b74c0; border-radius: 8px; padding: 2px 8px; font: 900 11px Nunito, sans-serif; text-transform: uppercase; letter-spacing: .08em; background: rgba(255, 255, 255, .85); }
+  .use { margin-top: 12px; padding: 13px 24px; border-radius: 999px; font-weight: 900; font-size: 16px; color: #fff; background: linear-gradient(90deg, #ff6fa5, #e0457b); box-shadow: 0 6px 16px rgba(224, 69, 123, .35); }
+  .use[hidden] { display: none; }
+  .wallet { position: relative; margin: 18px 14px 0; }
+  .wallet[hidden] { display: none; }
+  .wallet h2 { font: 700 19px Comfortaa, sans-serif; text-align: center; margin: 0 0 10px; color: var(--ink); }
+  .wallet-list { display: flex; flex-direction: column; gap: 10px; }
+  .wallet .ticket .go { flex: none; padding: 9px 14px; border-radius: 999px; font-weight: 900; font-size: 14px; color: #fff; background: linear-gradient(90deg, #ff6fa5, #e0457b); }
+
+  /* running totals under the counter */
+  .totals { text-align: center; margin: 10px auto 0; width: fit-content; padding: 10px 18px; border-radius: 18px; background: rgba(255, 255, 255, .75); font-weight: 900; font-size: 17px; color: var(--ink); box-shadow: 0 6px 16px rgba(150, 70, 160, .15); position: relative; }
+  .totals[hidden] { display: none; }
+  .totals span { display: block; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--soft); margin-bottom: 2px; }
+
   /* prototype-only date switcher */
   .dev { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); top: calc(8px + env(safe-area-inset-top)); opacity: .85; display: flex; gap: 6px; align-items: center; padding: 6px; border-radius: 999px; background: rgba(60, 30, 90, .7); color: #fff; font: 800 13px Nunito, sans-serif; white-space: nowrap; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .dev button, .dev a { min-width: 32px; height: 32px; padding: 0 11px; border-radius: 999px; background: rgba(255, 255, 255, .18); display: inline-grid; place-items: center; color: #fff; text-decoration: none; }
@@ -189,6 +235,11 @@
   <main class="grid" id="grid"></main>
 
   <p class="counter" id="counter"></p>
+  <p class="totals" id="totals" hidden></p>
+  <section class="wallet" id="wallet" hidden>
+    <h2 id="walletTitle"></h2>
+    <div class="wallet-list" id="walletList"></div>
+  </section>
 </div>
 
 <div class="side-tree left" id="treeL" aria-hidden="true"></div>
@@ -208,6 +259,17 @@
     <button class="roll" id="roll">Бросить кубик 🎲</button>
     <div class="aroma-res" id="aromaRes"></div>
     <button class="share" id="share" hidden>Отправить мне 💌</button>
+  </div>
+  <div class="coupon" id="coupon" hidden>
+    <div id="couponTicket"></div>
+    <button class="use" id="useCoupon">Хочу! Активировать 🎟</button>
+  </div>
+  <div class="avito" id="avito" hidden>
+    <div class="avito-title" id="avitoTitle"></div>
+    <div class="reel" id="reel"><div class="strip" id="strip"></div><div class="marker"></div></div>
+    <button class="roll" id="spin">Крутить рулетку 🎰</button>
+    <div class="aroma-res" id="avitoRes"></div>
+    <button class="share" id="avitoShare" hidden>Отправить мне 💌</button>
   </div>
   <button class="close" id="close">Ура, закрыть</button>
 </div>
@@ -230,9 +292,12 @@
 
   // ---------------- notes live in notes.js ----------------
   const NOTES = window.NOTES || {};
-  const AROMA_NOTE = 'Ароматный день 🧴\nБросай кубик: сколько выпадет, столько миллилитров распива выбираешь себе сама.';
+  const AROMA_DAYS = window.AROMA_DAYS || [6, 10, 14, 18, 22, 26, 30];
+  const AVITO_DAYS = window.AVITO_DAYS || [];
+  const AROMA_NOTE = 'Ароматный день 🧴\nБросай кубик: сколько выпадет, столько миллилитров распива выбираешь себе сама. Оплата за мной 😉';
+  const AVITO_NOTE = 'Шопинг-день 🛍\nКрути рулетку: на сколько выпадет, на столько выбираешь себе что угодно на Авито. Оплата за мной 😉';
   const note = d => (NOTES[d] || '').trim()
-    || ((window.AROMA_DAYS || [6, 10, 14, 18, 22, 26, 30]).includes(d) ? AROMA_NOTE : 'Тут скоро появится сюрприз 💌\nЗагляни чуть позже');
+    || (AROMA_DAYS.includes(d) ? AROMA_NOTE : AVITO_DAYS.includes(d) ? AVITO_NOTE : 'Тут скоро появится сюрприз 💌\nЗагляни чуть позже');
 
   // ---------------- which day is it ----------------
   const TOTAL = 31, YEAR = 2026;
@@ -390,7 +455,7 @@
       return;
     }
     if (s === 'opened') { openSheet(d); return; }
-    opened.add(d); save(); updCounter();
+    opened.add(d); save(); updCounter(); renderWallet();
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2 + 10;
     el.dataset.status = 'opened';
@@ -436,34 +501,69 @@
     if (!wreathReady) { document.getElementById('wreath').innerHTML = lot('wreath'); wreathReady = true; }
     document.getElementById('wday').textContent = d;
     setNote(document.getElementById('text'), note(d));
-    showAroma(d);
+    showGame(d);
     sheet.scrollTop = 0;
     backdrop.classList.add('show'); sheet.classList.add('show');
   }
 
-  // ---------------- aroma days: roll the die, keep the result ----------------
-  const AROMA_DAYS = window.AROMA_DAYS || [6, 10, 14, 18, 22, 26, 30];
-  const AKEY = DEMO ? 'advent-2026-aroma-test' : 'advent-2026-aroma';
-  let rolls;
-  try { rolls = JSON.parse(localStorage.getItem(AKEY) || '{}'); } catch (e) { rolls = {}; }
-  const saveRolls = () => { try { localStorage.setItem(AKEY, JSON.stringify(rolls)); } catch (e) {} };
-  const FACE_ML = [1, 2, 3, 1, 2, 3];                       // faces f0..f5
-  const FACE_ROT = [[0, 0], [0, -90], [0, 180], [0, 90], [-90, 0], [90, 0]];   // [x, y] turn that brings face to the front
-  const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8] };          // cells of the 3x3 grid
+  // ---------------- games: aroma die + Avito roulette ----------------
+  // Each day's outcome is fixed in advance (seeded by the day), so a re-roll — or a phone that
+  // forgot the result — always lands on the same number. Real results can be pinned in notes.js.
+  function seeded(key) {
+    let h = 2166136261;
+    for (const ch of key) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    return () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+  const SALT = 'adventiroshka-2026-unicorn';
+  const PIN_ML = window.AROMA_RESULTS || {}, PIN_RUB = window.AVITO_RESULTS || {};
+  function store(key) {
+    let o; try { o = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) { o = {}; }
+    return { o, save() { try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {} } };
+  }
+  const aromaStore = store(DEMO ? 'advent-2026-aroma-test' : 'advent-2026-aroma');
+  const avitoStore = store(DEMO ? 'advent-2026-avito-test' : 'advent-2026-avito');
+  const fateMl = d => 1 + Math.floor(seeded(SALT + ':ml:' + d)() * 6);
+  const fateRub = d => 100 * (1 + Math.floor(seeded(SALT + ':rub:' + d)() * 10));
+  const mlOf = d => PIN_ML[d] ?? aromaStore.o[d]?.ml;      // undefined until rolled
+  const rubOf = d => PIN_RUB[d] ?? avitoStore.o[d]?.rub;
+  const fmtRub = n => n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+  const totals = () => ({
+    ml: AROMA_DAYS.reduce((s, d) => s + (mlOf(d) || 0), 0),
+    rub: AVITO_DAYS.reduce((s, d) => s + (rubOf(d) || 0), 0),
+  });
+  function updTotals() {
+    const t = totals(), parts = [];
+    if (t.ml) parts.push(`🧴 ${t.ml} мл`);
+    if (t.rub) parts.push(`🛍 ${fmtRub(t.rub)}`);
+    const el = document.getElementById('totals');
+    el.hidden = !parts.length;
+    el.innerHTML = parts.length ? `<span>уже нагадала</span>${parts.join(' · ')}` : '';
+  }
+  async function shareText(text) {
+    try {
+      if (navigator.share) await navigator.share({ text });
+      else { await navigator.clipboard.writeText(text); toast('Скопировано', 'вставь в сообщение'); }
+    } catch (e) { /* closed the share sheet */ }
+  }
+  const burstAt = el => { const r = el.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2, 70); };
+  let gameDay = 0;
+
+  // --- six-sided die: 1..6 ml (opposite faces add up to 7, like a real die)
+  const FACE_ML = [1, 2, 6, 5, 3, 4];                                            // faces f0..f5
+  const FACE_ROT = [[0, 0], [0, -90], [0, 180], [0, 90], [-90, 0], [90, 0]];     // turn that brings face to the front
+  const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   const dice = document.getElementById('dice');
   dice.innerHTML = FACE_ML.map((ml, f) => `<div class="face f${f}">${[...Array(9)].map((_, c) => PIPS[ml].includes(c) ? '<i></i>' : '<span></span>').join('')}</div>`).join('');
-  let spin = 0, aromaDay = 0;
-  function setDice(face, animate) {
-    const [x, y] = FACE_ROT[face];
+  let spin = 0;
+  function setDice(ml, animate) {
+    const [x, y] = FACE_ROT[Math.max(0, FACE_ML.indexOf(ml))];
     if (animate) spin += 2;
     dice.classList.toggle('instant', !animate);
     dice.style.transform = `rotateX(${x + 360 * spin}deg) rotateY(${y + 360 * (spin + 1)}deg)`;
   }
-  const totalMl = () => Object.values(rolls).reduce((s, r) => s + r.ml, 0);
-  function showResult(d) {
-    const r = rolls[d];
+  function showAromaResult(d) {
     document.getElementById('aromaRes').innerHTML =
-      `<b>${r.ml} мл</b>выбирай аромат в распиве —\nоплата за мной 😉<small>всего за декабрь: ${totalMl()} мл</small>`;
+      `<b>${mlOf(d)} мл</b>выбирай аромат в распиве —\nоплата за мной 😉<small>всего ароматов: ${totals().ml} мл</small>`;
     document.getElementById('roll').hidden = true;
     document.getElementById('share').hidden = false;
   }
@@ -471,40 +571,146 @@
     const box = document.getElementById('aroma');
     box.hidden = !AROMA_DAYS.includes(d);
     if (box.hidden) return;
-    aromaDay = d;
-    const r = rolls[d];
-    if (r) { setDice(r.face, false); showResult(d); }
+    if (mlOf(d)) { setDice(mlOf(d), false); showAromaResult(d); }
     else {
-      setDice(0, false);
+      setDice(1, false);
       document.getElementById('aromaRes').innerHTML = '';
       document.getElementById('roll').hidden = false;
       document.getElementById('share').hidden = true;
     }
   }
   function roll() {
-    const d = aromaDay;
-    if (!d || rolls[d]) return;
-    const face = Math.floor(Math.random() * 6);
-    rolls[d] = { ml: FACE_ML[face], face, at: new Date().toISOString() };
-    saveRolls();
+    const d = gameDay;
+    if (!AROMA_DAYS.includes(d) || mlOf(d)) return;
+    const ml = fateMl(d);
+    aromaStore.o[d] = { ml, at: new Date().toISOString() }; aromaStore.save();
     document.getElementById('roll').hidden = true;
-    setDice(face, true);
-    setTimeout(() => {
-      showResult(d);
-      const r = document.getElementById('diceScene').getBoundingClientRect();
-      confetti(r.left + r.width / 2, r.top + r.height / 2, 70);
-    }, 1650);
+    setDice(ml, true);
+    setTimeout(() => { showAromaResult(d); updTotals(); burstAt(document.getElementById('diceScene')); }, 1650);
   }
   document.getElementById('roll').addEventListener('click', roll);
   document.getElementById('diceScene').addEventListener('click', roll);
-  document.getElementById('share').addEventListener('click', async () => {
-    const r = rolls[aromaDay];
-    const text = `🦄 АдвентиРожка, ${aromaDay} декабря: кубик выпал на ${r.ml} мл! 🧴`;
+  document.getElementById('share').addEventListener('click', () =>
+    shareText(`🦄 АдвентиРожка, ${gameDay} декабря: кубик выпал на ${mlOf(gameDay)} мл! 🧴`));
+
+  // --- horizontal roulette: 100..1000 ₽ in shuffled order
+  const RUBS = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000];
+  const TILE = 84, GAP = 8, PITCH = TILE + GAP, TARGET = 54, START = 3;
+  const reel = document.getElementById('reel'), strip = document.getElementById('strip');
+  const TILE_COLORS = ['#ff5c9a', '#7c4dff', '#16c2a3', '#f39a1e', '#2f95ff'];
+  document.getElementById('avitoTitle').textContent = window.AVITO_TITLE || 'Купить на Авито за';
+  function buildStrip(d, result) {
+    const r = seeded(SALT + ':strip:' + d), tiles = [];
+    while (tiles.length < TARGET + 8) {
+      const block = [...RUBS];
+      for (let i = block.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [block[i], block[j]] = [block[j], block[i]]; }
+      if (tiles.length && block[0] === tiles[tiles.length - 1]) block.push(block.shift());   // no twins at block seams
+      tiles.push(...block);
+    }
+    tiles[TARGET] = result;
+    if (tiles[TARGET - 1] === result) tiles[TARGET - 1] = result === 100 ? 1000 : 100;
+    if (tiles[TARGET + 1] === result) tiles[TARGET + 1] = result === 1000 ? 100 : 1000;
+    strip.innerHTML = tiles.slice(0, TARGET + 8).map((v, i) => `<div class="tile" style="background:${TILE_COLORS[i % TILE_COLORS.length]}">${v}<small>₽</small></div>`).join('');
+  }
+  function setStrip(index, jitter, animate) {
+    strip.classList.toggle('instant', !animate);
+    const x = reel.clientWidth / 2 - (index * PITCH + TILE / 2) + jitter;
+    strip.style.transform = `translateX(${x}px)`;
+  }
+  function showAvitoResult(d) {
+    document.getElementById('avitoRes').innerHTML =
+      `<b>${fmtRub(rubOf(d))}</b>выбирай что угодно на Авито —\nоплата за мной 😉<small>всего на Авито: ${fmtRub(totals().rub)}</small>`;
+    document.getElementById('spin').hidden = true;
+    document.getElementById('avitoShare').hidden = false;
+  }
+  function showAvito(d) {
+    const box = document.getElementById('avito');
+    box.hidden = !AVITO_DAYS.includes(d);
+    if (box.hidden) return;
+    const done = rubOf(d);
+    buildStrip(d, done || fateRub(d));
+    if (done) { setStrip(TARGET, 0, false); showAvitoResult(d); }
+    else {
+      setStrip(START, 0, false);
+      document.getElementById('avitoRes').innerHTML = '';
+      document.getElementById('spin').hidden = false;
+      document.getElementById('avitoShare').hidden = true;
+    }
+  }
+  function spinReel() {
+    const d = gameDay;
+    if (!AVITO_DAYS.includes(d) || rubOf(d)) return;
+    const rub = fateRub(d);
+    avitoStore.o[d] = { rub, at: new Date().toISOString() }; avitoStore.save();
+    document.getElementById('spin').hidden = true;
+    requestAnimationFrame(() => setStrip(TARGET, (Math.random() - .5) * TILE * .6, true));
+    setTimeout(() => { setStrip(TARGET, 0, true); }, 4700);
+    setTimeout(() => { showAvitoResult(d); updTotals(); burstAt(reel); }, 5000);
+  }
+  document.getElementById('spin').addEventListener('click', spinReel);
+  reel.addEventListener('click', spinReel);
+  document.getElementById('avitoShare').addEventListener('click', () =>
+    shareText(`🦄 АдвентиРожка, ${gameDay} декабря: рулетка выпала на ${fmtRub(rubOf(gameDay))} на Авито! 🛍`));
+
+  // --- coupons: one tap sends him a message and marks the coupon as used
+  const COUPONS = window.COUPONS || {};
+  const couponStore = store(DEMO ? 'advent-2026-coupons-test' : 'advent-2026-coupons');
+  const isUsed = d => !COUPONS[d].reusable && !!couponStore.o[d];
+  const ddmm = iso => { const t = new Date(iso); return `${t.getDate()}.${String(t.getMonth() + 1).padStart(2, '0')}`; };
+  function ticketHTML(d, withGo) {
+    const c = COUPONS[d], used = isUsed(d);
+    const sub = used ? `использован ${ddmm(couponStore.o[d])}` : c.reusable ? 'многоразовый · из окошка ' + d + ' декабря' : 'из окошка ' + d + ' декабря';
+    return `<div class="ticket${used ? ' used' : ''}"><span class="te">${c.emoji || '🎟'}</span><span class="tt">${c.title}<small>${sub}</small></span>`
+      + (used && !withGo ? '<span class="stamp">погашен</span>' : '')
+      + (withGo ? `<button class="go" data-coupon="${d}">Хочу!</button>` : '') + '</div>';
+  }
+  function showCoupon(d) {
+    const box = document.getElementById('coupon');
+    box.hidden = !COUPONS[d];
+    if (box.hidden) return;
+    document.getElementById('couponTicket').innerHTML = ticketHTML(d, false);
+    document.getElementById('useCoupon').hidden = isUsed(d);
+  }
+  async function useCoupon(d) {
+    const c = COUPONS[d];
+    if (!c || isUsed(d)) return;
+    const text = `🎟 Активирую купон из АдвентиРожки: ${c.title}! ${c.emoji || ''}`;
     try {
       if (navigator.share) await navigator.share({ text });
-      else { await navigator.clipboard.writeText(text); toast('Скопировано', 'вставь в сообщение'); }
-    } catch (e) { /* closed the share sheet */ }
+      else { await navigator.clipboard.writeText(text); }
+    } catch (e) { return; }                      // closed the share sheet: coupon stays unused
+    if (!c.reusable) { couponStore.o[d] = new Date().toISOString(); couponStore.save(); }
+    toast('Купон отправлен 💌', c.reusable ? 'его можно использовать ещё' : 'жди исполнения 😉');
+    if (gameDay === d) showCoupon(d);
+    renderWallet();
+  }
+  document.getElementById('useCoupon').addEventListener('click', () => useCoupon(gameDay));
+  // wallet: every coupon she already has (window opened or its day passed) and hasn't used yet
+  const haveCoupon = d => d <= today && (opened.has(d) || d < today);
+  const unusedCoupons = () => Object.keys(COUPONS).map(Number).filter(d => haveCoupon(d) && !isUsed(d));
+  function renderWallet() {
+    const list = unusedCoupons().sort((a, b) => !!COUPONS[a].reusable - !!COUPONS[b].reusable || a - b);
+    const wallet = document.getElementById('wallet');
+    wallet.hidden = !list.length;
+    const n = list.filter(d => !COUPONS[d].reusable).length;
+    document.getElementById('walletTitle').textContent = n ? `🎟 Мои купоны · ${n}` : '🎟 Мои купоны';
+    document.getElementById('walletList').innerHTML = list.map(d => ticketHTML(d, true)).join('');
+  }
+  document.getElementById('walletList').addEventListener('click', e => {
+    const b = e.target.closest('[data-coupon]'); if (b) useCoupon(+b.dataset.coupon);
   });
+  // gentle reminder once a day while some coupons are waiting
+  (function remind() {
+    const n = unusedCoupons().filter(d => !COUPONS[d].reusable).length;
+    if (!n) return;
+    const key = DEMO ? 'advent-2026-remind-test' : 'advent-2026-remind', stamp = new Date().toDateString();
+    try { if (localStorage.getItem(key) === stamp) return; localStorage.setItem(key, stamp); } catch (e) {}
+    setTimeout(() => toast(`У тебя ${n} ${plural(n, 'купон', 'купона', 'купонов')} 🎟`, 'они внизу — не стесняйся!'), 2500);
+  })();
+
+  function showGame(d) { gameDay = d; showAroma(d); showAvito(d); showCoupon(d); }
+  updTotals();
+  renderWallet();
   function closeSheet() { backdrop.classList.remove('show'); sheet.classList.remove('show'); }
   backdrop.addEventListener('click', closeSheet);
   document.getElementById('close').addEventListener('click', closeSheet);
